@@ -225,6 +225,26 @@ These come from reading the NIDS source (`main.py`, `detection/*.py`):
   rung 3" rule exist in the policy and are tested.
 * The nftables driver is tested here against a stand-in for the `nft` binary.
   Run `are check --nft` on the router before enforcing.
+* `deploy/are.service` and `deploy/install.sh` have only been syntax-checked;
+  neither has run on Linux yet.
+* If something flushes the nftables ruleset while the engine runs (other than a
+  restart of `nftables.service`, which the unit handles), the engine's table is
+  gone and later actions fail until the engine restarts.
+* Alert-only decisions are not yet sent to the NIDS dashboard, and there is no
+  liveness check.
 * The ML probability is uncalibrated and comes from a model trained on
   CIC-IDS2017, which has documented labelling errors. It is used as a ranking
   signal only.
+
+## How I built this
+
+> **Draft, to edit before merging.** The first paragraph is based on the commit
+> history. The bracketed lines are for you to fill in or delete; nothing in
+> them has been claimed on your behalf.
+
+I built this engine with an AI coding assistant (Claude Code), which is credited as co-author on every commit in this repository.
+
+- **What I decided myself:** [the problem, the scope, and the design choices you made]
+- **What I checked myself:** [what you ran or tested by hand, and against what]
+- **What the AI wrote:** [which parts were mostly generated, and how you reviewed them]
+- **What I can walk through without notes:** [two or three parts of the design you can explain in an interview]
