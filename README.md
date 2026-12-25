@@ -235,7 +235,3 @@ These come from reading the NIDS source (`main.py`, `detection/*.py`):
 * The ML probability is uncalibrated and comes from a model trained on
   CIC-IDS2017, which has documented labelling errors. It is used as a ranking
   signal only.
-
-## How I built this
-
-I built this engine with an AI coding assistant (Claude Code), which is credited as co-author on every commit in this repository.
